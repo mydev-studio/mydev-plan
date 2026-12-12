@@ -1,0 +1,23 @@
+{
+  "_comment": "Optional BYOK MCP servers for MyDev Plan. Core Stage 1 workflow is 100% Zero-MCP. Copy any desired server block into your ~/.gemini/config/mcp_config.json or Claude Code MCP config and fill in your credentials.",
+  "mcpServers": {
+    "mydev-github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_PAT_HERE"
+      }
+    },
+    "mydev-linear": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.linear.app/sse"]
+    },
+    "mydev-notion": {
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": {
+        "OPENAPI_MCP_HEADERS": "{\"Authorization\": \"Bearer YOUR_NOTION_TOKEN\", \"Notion-Version\": \"2022-06-28\"}"
+      }
+    }
+  }
+}

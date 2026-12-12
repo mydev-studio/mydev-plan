@@ -1,0 +1,23 @@
+{
+  "name": "mydev-plan",
+  "description": "Stage 1 of MyDev Studio: Spec-Driven Discovery, Grill-Me Interrogation, Ruthless MVP Scoping, Greenfield/Brownfield Delta Specs, Vertical Slicing, and Automated Quality Gate for solo developers.",
+  "version": "1.0.0",
+  "author": {
+    "name": "MyDev Studio",
+    "url": "https://github.com/mydev-studio"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mydev-studio",
+    "solo-developer",
+    "spec-driven-development",
+    "prd",
+    "grill-me",
+    "delta-spec",
+    "vertical-slicing",
+    "mvp-scoping",
+    "planning"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/"
+}

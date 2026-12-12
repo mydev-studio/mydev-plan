@@ -1,0 +1,20 @@
+{
+  "name": "mydev-plan",
+  "displayName": "MyDev Plan",
+  "version": "1.0.0",
+  "description": "Stage 1 of MyDev Studio: Spec-Driven Discovery, Socratic Grill-Me Interrogation, Ruthless MVP Scoping, Greenfield/Brownfield Delta Specs, Vertical Slicing, and Automated Quality Gate for solo developers — saving all outputs to docs/01-plan/<slug>/.",
+  "author": {
+    "name": "MyDev Studio",
+    "url": "https://github.com/mydev-studio"
+  },
+  "homepage": "https://github.com/mydev-studio/mydev-plan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mydev-studio/mydev-plan.git"
+  },
+  "suggestedPrompts": [
+    "Rencanakan proyek/fitur baru secara terstruktur (grill-me -> MVP scope -> PRD -> SPEC -> Vertical Slices) dan simpan di docs/01-plan/",
+    "Gunakan grill-me untuk membongkar asumsi, edge case, dan scope creep ide aplikasi ini sebelum saya mulai desain atau ngoding",
+    "Buatkan Delta Spec (ADDED/MODIFIED/REMOVED) dan Vertical Slices untuk menambahkan fitur baru di repository ini"
+  ]
+}
