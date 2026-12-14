@@ -21,6 +21,7 @@ Inspired by `mattpocock/skills` (`/grill-me`) and tailored for solo developers. 
 ### 1. Ground Yourself in Existing Context First
 Before asking a single question:
 - Check if `docs/research/*/report.md` (from `mybiz-research`) or a client brief exists in the workspace.
+- If `mybiz-research` is installed and the user's `indie` product premise rests on unverified market demand, competitor gaps, or pricing assumptions, suggest invoking `research-ops` or `research-orchestrator` from `mybiz-research` before locking V1 scope (only if the user opts in).
 - If the workspace has existing code (**Brownfield**), inspect the relevant files/structure (or run `scripts/scan_context.py`) so you **never ask questions the codebase already answers**.
 
 ### 2. Interrogate What Actually Matters (Max 3–4 Focused Questions per Round)

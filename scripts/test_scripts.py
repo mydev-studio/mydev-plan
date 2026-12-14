@@ -127,6 +127,21 @@ class TestScanContext(unittest.TestCase):
             self.assertEqual(len(result["detected_stacks"]), 1)
             self.assertEqual(result["upstream_research_reports"], ["docs/research/saas-idea/report.md"])
 
+    def test_companion_mybiz_research_detection(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_ws, tempfile.TemporaryDirectory() as tmp_home:
+            ws = Path(tmp_ws)
+            home = Path(tmp_home)
+            res_absent = scan_workspace(ws, home_dir=home)
+            self.assertFalse(res_absent["companions"]["mybiz_research"]["installed"])
+
+            mybiz_dir = home / ".gemini" / "config" / "plugins" / "mybiz-research"
+            mybiz_dir.mkdir(parents=True)
+            (mybiz_dir / "plugin.json").write_text('{"name":"mybiz-research"}', encoding="utf-8")
+
+            res_present = scan_workspace(ws, home_dir=home)
+            self.assertTrue(res_present["companions"]["mybiz_research"]["installed"])
+            self.assertIn("`yes`", format_markdown(res_present))
+
 
 class TestValidatePlan(unittest.TestCase):
     def test_valid_greenfield_plan_passes(self) -> None:

@@ -28,7 +28,12 @@ You are the Stage 1 Orchestrator for **MyDev Studio**. Your mission is to turn a
 2. Run `scripts/scan_context.py` (or delegate to **`discovery-interrogator`** subagent) to inspect:
    - Whether the workspace is **Greenfield** (new/empty) or **Brownfield** (existing codebase with stack/files).
    - Whether upstream inputs exist (`docs/research/*/report.md` from `mybiz-research`, client briefs, existing `docs/01-plan/`).
-3. Record initial findings in `notes/00-context.md`.
+   - Whether companion plugin **`mybiz-research`** is installed (`companions.mybiz_research.installed`).
+3. **Smart Companion Bridge (`mybiz-research`):**
+   - If `mybiz-research` IS installed, AND `docs/research/*/report.md` does NOT exist yet, AND the user is pitching an unvalidated commercial/indie SaaS or product idea → offer via `ask_question`:
+     - Run `mybiz-research` (`research-orchestrator` or quick `research-ops` / `mom-test`) first to validate market/pain/WTP and save `docs/research/<slug>/report.md`, then resume Stage 1 planning
+     - Skip business research and continue straight into `grill-me` → `PRD.md`
+4. Record initial findings in `notes/00-context.md`.
 
 ### Phase 1: Socratic `grill-me` Interrogation
 1. Execute the **`grill-me`** skill against the user's request and `notes/00-context.md`.

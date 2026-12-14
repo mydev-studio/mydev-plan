@@ -39,4 +39,5 @@ Fallback order:
    - For **Brownfield** projects, `SPEC.md` MUST use explicit Delta Spec markers (`ADDED`, `MODIFIED`, `REMOVED`).
 5. **No Technical Tasking Prematurely:** Stage 1 produces **Vertical Feature Slices (`SLICES.md`)** (What to deliver), NOT file-level implementation tasks (`TASKS.md`), which belong to Stage 2 (`mydev-design`) once architecture and data models exist.
 6. **Zero Placeholders:** Never leave `TBD`, `TODO`, `[insert here]`, or `Lorem ipsum` in final Stage 1 artifacts.
-7. **Bilingual Adaptive:** Write all conversations and generated planning artifacts in the same language as the user's prompt (Indonesian or English).
+7. **Companion Auto-Bridge (`mybiz-research`):** If `scan_context.py` detects `mybiz-research` is installed and an `indie` commercial idea lacks `docs/research/*/report.md`, proactively offer (via `ask_question`) to run `mybiz-research` before locking V1 scope; never force it for client/OSS/already-validated work.
+8. **Bilingual Adaptive:** Write all conversations and generated planning artifacts in the same language as the user's prompt (Indonesian or English).

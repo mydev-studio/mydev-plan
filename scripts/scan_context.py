@@ -54,10 +54,12 @@ CODE_EXTS = {
 }
 
 
-def scan_workspace(root: Path) -> dict[str, Any]:
+def scan_workspace(root: Path, home_dir: Path | None = None) -> dict[str, Any]:
     root = root.resolve()
     if not root.exists() or not root.is_dir():
         raise FileNotFoundError(f"Workspace path does not exist or is not a directory: {root}")
+
+    home = (home_dir or Path.home()).resolve()
 
     detected_stacks: list[dict[str, str]] = []
     for filename, label in STACK_MANIFESTS.items():
@@ -112,6 +114,16 @@ def scan_workspace(root: Path) -> dict[str, Any]:
         if (root / doc_name).is_file():
             reference_docs.append(doc_name)
 
+    mybiz_candidates = [
+        root / ".agents" / "plugins" / "mybiz-research",
+        home / ".gemini" / "config" / "plugins" / "mybiz-research",
+    ]
+    mybiz_path: Path | None = None
+    for cand in mybiz_candidates:
+        if cand.is_dir() and ((cand / "plugin.json").is_file() or (cand / ".claude-plugin" / "plugin.json").is_file()):
+            mybiz_path = cand
+            break
+
     return {
         "workspace": str(root),
         "repo_type": repo_type,
@@ -119,6 +131,12 @@ def scan_workspace(root: Path) -> dict[str, Any]:
         "upstream_research_reports": research_reports,
         "existing_stage1_plans": existing_plans,
         "reference_docs": reference_docs,
+        "companions": {
+            "mybiz_research": {
+                "installed": mybiz_path is not None,
+                "path": str(mybiz_path) if mybiz_path else None,
+            }
+        },
         "top_level_entries": top_entries[:30],
         "second_level_preview": second_level,
     }
@@ -153,6 +171,12 @@ def format_markdown(data: dict[str, Any]) -> str:
         docs_str = ", ".join(f"`{d}`" for d in data["reference_docs"])
         lines.append(f"- **Root Reference Docs:** {docs_str}")
 
+    mybiz = data.get("companions", {}).get("mybiz_research", {})
+    if mybiz.get("installed"):
+        lines.append(f"- **Companion `mybiz-research` Installed:** `yes` (`{mybiz['path']}`)")
+    else:
+        lines.append("- **Companion `mybiz-research` Installed:** `no`")
+
     lines.append("\n## Directory Preview (Depth 2)")
     if not data["top_level_entries"]:
         lines.append("*(Empty directory)*")
@@ -169,11 +193,15 @@ def format_markdown(data: dict[str, Any]) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Scan workspace context for MyDev Plan (Stage 1).")
     parser.add_argument("path", nargs="?", default=".", help="Workspace root directory (default: .)")
+    parser.add_argument("--home", default=None, help="Optional home directory override")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown", help="Output format")
     args = parser.parse_args(argv)
 
     try:
-        result = scan_workspace(Path(args.path))
+        result = scan_workspace(
+            Path(args.path),
+            home_dir=Path(args.home) if args.home else None,
+        )
     except FileNotFoundError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
