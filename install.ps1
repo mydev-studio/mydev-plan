@@ -17,14 +17,14 @@
     $PluginName = "mydev-plan"
 
     if ($Help) {
-        Write-Host "MyDev Plan — Universal Installer (Windows PowerShell)" -ForegroundColor Cyan
+        Write-Host "MyDev Plan - Universal Installer (Windows PowerShell)" -ForegroundColor Cyan
         Write-Host "Usage: irm https://raw.githubusercontent.com/mydev-studio/mydev-plan/main/install.ps1 | iex"
         return
     }
 
     try { Clear-Host } catch {}
     Write-Host "============================================================" -ForegroundColor Cyan
-    Write-Host "            MyDev Plan — Universal Installer" -ForegroundColor Cyan
+    Write-Host "            MyDev Plan - Universal Installer" -ForegroundColor Cyan
     Write-Host "                  Part of MyDev Studio" -ForegroundColor Cyan
     Write-Host "============================================================" -ForegroundColor Cyan
     Write-Host "Stage 1: Spec-Driven Discovery & Planning for Solo Developers.`n" -ForegroundColor Gray
